@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="View, sort, and manage your saved CinePick movies."><title>My Watchlist — CinePick</title>
+  <script>try{const t=localStorage.getItem('cinepick-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <link rel="preconnect" href="https://image.tmdb.org"><link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="watchlist">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html" aria-label="CinePick home"><span class="brand-mark" aria-hidden="true">▶</span><span>Cine<span>Pick</span></span></a><button class="nav-toggle icon-button" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav id="primary-nav" class="primary-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="trending.html">Trending</a><a href="search.html">Search</a><a href="recommend.html">Recommendations</a><a class="active" href="watchlist.html" aria-current="page">Watchlist</a><a href="about.html">About</a></nav><button class="theme-toggle icon-button" type="button" aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☀</span></button></div></header>
+  <main id="main">
+    <section class="page-hero page-hero-compact container"><p class="eyebrow">Saved for movie night</p><h1>My <span>watchlist.</span></h1><p>Keep the movies you want to see in one place. Your list stays in this browser.</p></section>
+    <section class="section container watchlist-section" aria-labelledby="watchlist-heading">
+      <div class="watchlist-toolbar">
+        <div><h2 id="watchlist-heading">Saved movies</h2><p id="watchlist-count" class="result-count" aria-live="polite">0 movies</p></div>
+        <div class="watchlist-actions"><label for="watchlist-sort">Sort by <select id="watchlist-sort"><option value="alphabetical">Alphabetical</option><option value="rating">Rating</option><option value="release-date">Release date</option></select></label><button id="clear-watchlist" class="button button-ghost" type="button">Clear Watchlist</button></div>
+      </div>
+      <div id="watchlist-grid" class="movie-grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">▶</span><span>Cine<span>Pick</span></span></a><p>Discover your next favourite story.</p><p class="tmdb-note">Powered by <strong>TMDB</strong> · This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div></footer>
+  <script type="module" src="js/watchlist.js"></script>
+</body>
+</html>
